@@ -12,7 +12,7 @@ router.get('/landlord', protect, async (req, res) => {
         path: 'listingId',
         populate: { path: 'propertyId' }
       })
-      .populate('tenantId', 'name email phone');
+      .populate('tenantId', 'fullName email phone');
     
     res.json(leases);
   } catch (error) {

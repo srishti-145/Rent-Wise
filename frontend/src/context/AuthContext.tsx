@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 interface User {
   _id: string;
+  id?: string;
   fullName: string;
   email: string;
   phone: string;
@@ -28,16 +29,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const savedUser = localStorage.getItem('rentwise_user');
     if (savedToken && savedUser) {
       setToken(savedToken);
-      setUser(JSON.parse(savedUser));
+      const parsedUser = JSON.parse(savedUser);
+      // FIX: normalize id → _id
+      if (!parsedUser._id && parsedUser.id) {
+        parsedUser._id = parsedUser.id;
+      }
+      setUser(parsedUser);
     }
     setLoading(false);
   }, []);
 
   const login = (newToken: string, newUser: User) => {
+    // FIX: normalize id → _id before storing
+    const normalizedUser = {
+      ...newUser,
+      _id: newUser._id || (newUser as any).id || ''
+    };
     setToken(newToken);
-    setUser(newUser);
+    setUser(normalizedUser);
     localStorage.setItem('rentwise_token', newToken);
-    localStorage.setItem('rentwise_user', JSON.stringify(newUser));
+    localStorage.setItem('rentwise_user', JSON.stringify(normalizedUser));
   };
 
   const logout = () => {

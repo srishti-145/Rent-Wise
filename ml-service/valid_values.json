@@ -1,0 +1,32 @@
+{
+  "cities": [
+    "ahmedabad",
+    "bangalore",
+    "chandigarh",
+    "chennai",
+    "delhi",
+    "gurgaon",
+    "hyderabad",
+    "jaipur",
+    "kochi",
+    "kolkata",
+    "lucknow",
+    "mumbai",
+    "noida",
+    "pune",
+    "surat"
+  ],
+  "bhkConfigs": [
+    "1RK",
+    "1BHK",
+    "2BHK",
+    "3BHK",
+    "4BHK",
+    "4+BHK"
+  ],
+  "furnishings": [
+    "UNFURNISHED",
+    "SEMI_FURNISHED",
+    "FULLY_FURNISHED"
+  ]
+}

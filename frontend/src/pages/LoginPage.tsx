@@ -20,7 +20,7 @@ const LoginPage: React.FC = () => {
     setLoading(true);
     try {
       const data = await loginApi(email, password);
-      login(data.user, data.token);
+      login(data.token, data.user);
       toast.success('Successfully logged in!');
       navigate('/dashboard');
     } catch (err: any) {
